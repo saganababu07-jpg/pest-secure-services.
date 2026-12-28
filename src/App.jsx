@@ -868,8 +868,18 @@ a { text-decoration: none; }
 }
 
 @media(max-width: 700px) {
-  .ps-topbar-inner { justify-content: center; }
-  .ps-topbar-group:last-child { display: none; }
+  .ps-topbar-inner {
+    justify-content: center;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ps-topbar-group {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px 16px;
+  }
 
   .ps-nav { min-height: 75px; }
   .ps-logo-image { width: 145px; height: 62px; }
@@ -974,10 +984,12 @@ export default function App() {
       `Required Service: ${service}\n` +
       `Message: ${message}`;
 
+    // Open WhatsApp Web in the current tab to avoid the browser's
+    // external-app launch prompt where possible.
     const whatsappURL =
-      `https://wa.me/918148535688?text=${encodeURIComponent(whatsappMessage)}`;
+      `https://web.whatsapp.com/send/?phone=918148535688&text=${encodeURIComponent(whatsappMessage)}`;
 
-    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    window.location.assign(whatsappURL);
   }
 
   return (
@@ -1303,8 +1315,8 @@ export default function App() {
                     <Phone size={19} />
                   </div>
                   <div>
-                    <strong>Contact Number 2 / WhatsApp Enquiries</strong>
-                    <a href="https://wa.me/918148535688" target="_blank" rel="noopener noreferrer" style={{ color: "#c2d2c8" }}>
+                    <strong>Contact Number 2</strong>
+                    <a href="tel:8148535688" style={{ color: "#c2d2c8" }}>
                       8148535688
                     </a>
                   </div>
@@ -1481,12 +1493,10 @@ export default function App() {
         </div>
       </footer>
 
-      {/* FLOATING CONTACT */}
+      {/* FLOATING WHATSAPP ENQUIRY - ALL ENQUIRIES GO TO 8148535688 */}
       <a
         className="ps-floating-contact"
-        href="https://wa.me/918148535688?text=Hello%20Pest%20Secure%20Services%2C%20I%20would%20like%20to%20make%20an%20enquiry."
-        target="_blank"
-        rel="noopener noreferrer"
+        href="https://web.whatsapp.com/send/?phone=918148535688&text=Hello%20Pest%20Secure%20Services%2C%20I%20would%20like%20to%20make%20an%20enquiry."
         aria-label="Chat with Pest Secure Services on WhatsApp"
       >
         <MessageCircle size={18} />
